@@ -29,12 +29,38 @@ public sealed class BlackVariants(CustomItemService custom, TemplateTable templa
         "6529370c405a5f51dd023db8", // SL-K
         "6529109524cbe3c74a05e5b7", // SPEAR charging handle
         "571659bb2459771fb2755a12", // ECS
-        "627bce33f21bc425b06ab967"  // M32A1 cylinder
+        "627bce33f21bc425b06ab967", // M32A1 cylinder
+        "5c488a752e221602b412af63",
+        "627e14b21713922ded6f2c15",
+        "588892092459774ac91d4b11",
+        "628120fd5631d45211793c9f",
+        "62811e2510e26c1f344e6554",
+        "62811f828193841aca4a45c3",
+        "6281204f308cb521f87a8f9b",
+        "6281209662cba23f6c4d7a19",
+        "628120c21d5df4475f46a337",
+        "628120d309427b40ab14e76d",
+        "628120dd308cb521f87a8fa1",
+        "6281212a09427b40ab14e770",
+        "62811fbf09427b40ab14e767",
+        "62811cd7308cb521f87a8f99",
+        "5888945a2459774bf43ba385",
+        "58889c7324597754281f9439",
+        "58889d0c2459775bc215d981",
+        "628121434fa03b6b6c35dc6a",
+        "5c0558060db834001b735271" // GPNVG-18
     ];
     private static MongoId Id(int n) => new($"686a0400000000000000{0x600 + n:x4}");
     private static MongoId Variant(int index) => Id(index < 8 ? index : 0x100 + index - 8);
     private static readonly Dictionary<MongoId, MongoId> Colors = Native
         .Select((key, index) => (Key: new MongoId(key), Value: Variant(index))).ToDictionary(p => p.Key, p => p.Value);
+
+    private static readonly Dictionary<MongoId, MongoId> Furnished = new(Colors)
+    {
+        ["5c48a2c22e221602b313fb6c"] = "5dcbd6dddbd3d91b3e5468de",
+        ["5c48a14f2e2216152006edd7"] = "5dcbd6b46ec07c0c4347a564",
+        ["57c55f172459772d27602381"] = "57c55efc2459772d2c6271e7"
+    };
 
     public Task OnLoadAsync(CancellationToken cancellationToken)
     {
@@ -43,8 +69,11 @@ public sealed class BlackVariants(CustomItemService custom, TemplateTable templa
         AddBuild(8, "657eb3773271d8578610fe28", "MCX-SPEAR", 0x180, 0x200);
         AddBuild(9, "5fd251c90d9c95034825edb5", "Vector 9x19", 0x181, 0x240);
         AddBuild(10, "629744d002667c48a467e9f9", "M32A1", 0x182, 0x280);
+        AddBuild(22, "5c98bd7386f7740cfb15654e", "MDR 5.56x45", 0x183, 0x2c0);
+        AddBuild(23, "62973e474bb5ab23071c2a70", "AXMC", 0x184, 0x300);
+        AddBuild(24, "59e8d2b386f77445830dd299", "DVL-10 Saboteur", 0x185, 0x340);
         RegisterSales();
-        Console.WriteLine($"[Blackened-Ops] {Colors.Count} black templates, 4 default builds");
+        Console.WriteLine($"[Blackened-Ops] {Colors.Count} black templates, 7 default builds");
         return Task.CompletedTask;
     }
 
@@ -54,12 +83,19 @@ public sealed class BlackVariants(CustomItemService custom, TemplateTable templa
         if (group?.Templates != null && !group.Templates.Contains(Variant(index)))
             group.Templates = [.. group.Templates, Variant(index)];
         var preset = globals.ItemPresets[presetId];
+        foreach (var locale in locales.Global.Values)
+            locale.AddTransformer(data =>
+            {
+                if (data != null)
+                    data[Id(buildId).ToString()] = data.GetValueOrDefault(presetId, name);
+                return data;
+            });
         var root = preset.Items.Single(i => i.Template == Native[index]);
         var ids = preset.Items.Select((i, n) => (i.Id, Copy: Id(firstPart + n))).ToDictionary(p => p.Id, p => p.Copy);
         var parts = preset.Items.Select(i => i with
         {
             Id = ids[i.Id],
-            Template = Colors.GetValueOrDefault(i.Template, i.Template),
+            Template = (index is 22 or 24 ? Furnished : Colors).GetValueOrDefault(i.Template, i.Template),
             ParentId = i.Id == root.Id ? null : ids[new MongoId(i.ParentId!)].ToString()
         }).ToList();
         globals.ItemPresets.Add(Id(buildId), preset with
@@ -148,7 +184,9 @@ public sealed class BlackVariants(CustomItemService custom, TemplateTable templa
                 var tree = new List<Item> { root };
                 for (int n = 0; n < tree.Count; n++)
                     tree.AddRange(children[tree[n].Id.ToString()]);
-                AddTree(shop.Items, tree, root.Id, offer, variants);
+                if (root.Template == Native[24] && !tree.Any(i => i.Template == Native[36])) continue;
+                AddTree(shop.Items, tree, root.Id, offer,
+                    root.Template == Native[22] || root.Template == Native[24] ? Furnished : variants);
                 shop.BarterScheme[offer] = payment.Select(row => row.Select(x => x with { }).ToList()).ToList();
                 shop.LoyalLevelItems[offer] = level;
                 if (trader.QuestAssort != null)
@@ -226,12 +264,18 @@ public sealed class BlackVariants(CustomItemService custom, TemplateTable templa
 
     internal static void MatchSlots(TemplateTable templates)
     {
+        MongoId quad = "5c0558060db834001b735271";
+        var black = Colors[quad];
         foreach (var item in templates.Items.Values)
+        {
+            if (item.Properties?.ConflictingItems is { } conflicts && conflicts.Contains(quad) && !conflicts.Contains(black))
+                item.Properties.ConflictingItems = [.. conflicts, black];
             foreach (var slot in item.Properties?.Slots ?? [])
                 foreach (var rule in slot.Properties?.Filters ?? [])
                     foreach (var (native, variant) in Colors)
                     {
                         if (rule.Filter?.Contains(native) == true && !rule.Filter.Contains(variant)) rule.Filter.Add(variant);
                     }
+        }
     }
 }

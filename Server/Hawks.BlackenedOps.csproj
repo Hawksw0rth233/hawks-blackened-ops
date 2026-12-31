@@ -5,7 +5,7 @@
     <AssemblyName>Hawks.BlackenedOps</AssemblyName>
     <TargetFramework>net10.0</TargetFramework>
     <LangVersion>latest</LangVersion>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="SPTarkov.Server.Core" HintPath="$(SptRuntime)/SPTarkov.Server.Core.dll" Private="false" />

@@ -1,10 +1,10 @@
 # Hawks's Blackened-Ops
 
-**SPT 5.0.0 · v0.1.0**
+**SPT 5.0.1 · v0.2.0**
 
-Build a black MCX-SPEAR from the receiver up, run a 9×19 Vector in the darker finish of its .45 ACP sibling, or pick up a matching M9A3 and M32A1. All four weapons have complete default builds. The original items stay available, and you can mix black parts with their standard counterparts.
+Build a black MCX-SPEAR from the receiver up, run a 9×19 Vector in the darker finish of its .45 ACP sibling, or pick up a matching M9A3 and M32A1. All seven weapons have complete default builds. The original items stay available, and you can mix black parts with their standard counterparts.
 
-The 25 black variants carry no cosmetic surcharge. The tables list regular trader offers. Flea availability follows the base items unless another mod changes it. Select a preview to open the full 2048 × 2048 image.
+The 44 black variants carry no cosmetic surcharge. The tables list regular trader offers. Flea availability follows the base items unless another mod changes it. Select a preview to open the full 2048 × 2048 image.
 
 ## Default builds
 
@@ -14,14 +14,18 @@ The 25 black variants carry no cosmetic surcharge. The tables list regular trade
 | [![KRISS Vector Gen.2 9×19](screenshots/Vector-9x19.png)](screenshots/hd/Vector-9x19.png) | KRISS Vector Gen.2 9×19 | Skier LL3 after *From Hand to Hand* |
 | [![Milkor M32A1 MSGL](screenshots/M32A1.png)](screenshots/hd/M32A1.png) | Milkor M32A1 MSGL | Mechanic LL4 |
 | [![Beretta M9A3](screenshots/M9A3.png)](screenshots/hd/M9A3.png) | Beretta M9A3 | Peacekeeper LL1 |
+| [![Desert Tech MDR 5.56x45](screenshots/MDR-556.png)](screenshots/hd/MDR-556.png) | Desert Tech MDR 5.56x45 | Peacekeeper LL3 · USD or LL4 · 2x VPX, 1x Analog thermometer |
+| [![Accuracy International AXMC .338 LM](screenshots/AXMC.png)](screenshots/hd/AXMC.png) | Accuracy International AXMC .338 LM | Jaeger LL4 after *Hunting Trip* |
+| [![Lobaev Arms DVL-10 Saboteur 7.62x51](screenshots/DVL-10.png)](screenshots/hd/DVL-10.png) | Lobaev Arms DVL-10 Saboteur 7.62x51 | Skier LL4 · 4x Metal spare parts, 2x Thermite |
 
-## Armor and rigs
+## Equipment
 
 | Preview | Item | Trader |
 | --- | --- | --- |
 | [![NFM THOR Integrated Carrier](screenshots/THOR-IC.png)](screenshots/hd/THOR-IC.png) | NFM THOR Integrated Carrier | Peacekeeper LL4 · barter |
 | [![Ars Arma A18 Skanda](screenshots/A18-Skanda.png)](screenshots/hd/A18-Skanda.png) | Ars Arma A18 Skanda | Ragman LL3 |
 | [![LBT-1961A chest rig](screenshots/LBT-1961A.png)](screenshots/hd/LBT-1961A.png) | LBT-1961A chest rig | Ragman LL4 · barter |
+| [![L3Harris GPNVG-18](screenshots/GPNVG-18.png)](screenshots/hd/GPNVG-18.png) | L3Harris GPNVG-18 | Skier LL4 · RFID reader, Peacekeeper LL3 · barter, Peacekeeper LL4 · USD or Ref LL3 · GP Coins |
 
 ## Optics and targeting devices
 
@@ -55,6 +59,26 @@ The 25 black variants carry no cosmetic surcharge. The tables list regular trade
 | [![M9A3 17-round magazine](screenshots/M9A3-Mag.png)](screenshots/hd/M9A3-Mag.png) | M9A3 17-round magazine | Peacekeeper LL1 |
 | [![Damage Industries ECS pistol grip](screenshots/ECS.png)](screenshots/hd/ECS.png) | Damage Industries ECS pistol grip | Skier LL2 |
 | [![M32A1 40 mm cylinder](screenshots/M32A1-Cylinder.png)](screenshots/hd/M32A1-Cylinder.png) | M32A1 40 mm cylinder | Mechanic LL4 |
+
+## AXMC and DVL-10 parts
+
+| Item | Trader | Loyalty Level |
+| --- | --- | --- |
+| AI AXMC .338 LM 10-round Magazine (Black) | Jaeger | LL4 |
+| AI AXMC Pistol Grip (Black) | Jaeger | LL4 |
+| AI AXMC AX Buttstock (Black) | Jaeger | LL4 |
+| AI AXMC .338 LM Chassis (Black) | Jaeger | LL4 |
+| AI AXMC AX KeySlot 16-inch Handguard (Black) | Jaeger | LL4 |
+| AI AXMC AT X Top Rail (Black) | Jaeger | LL4 |
+| AI AXMC Adapter Kit Short Rail (Black) | Jaeger | LL4 |
+| AI AXMC Adapter Kit Medium Rail (Black) | Jaeger | LL4 |
+| AI AXMC Padded Handguard Grip (Black) | Jaeger | LL4 |
+| AI AXMC Upper Receiver (Black) | Jaeger | LL4 |
+| AI AXMC .338 LM Bolt Assembly (Black) | Jaeger | LL4 |
+| AI AXMC .338 LM 28-inch Barrel (Black) | Jaeger | LL4 |
+| DVL-10 500mm Suppressed Barrel (Black) | Skier | LL4 |
+| DVL-10 Muzzle Device (Black) | Skier | LL4 |
+| DVL-10 Lobaev Arms Stock (Black) | Skier | LL4 |
 
 ## Bonus optic
 
